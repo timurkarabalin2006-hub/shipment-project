@@ -1,11 +1,11 @@
 /* Plain admin-tool look: system font, thin lines, no shadows or gradients */
 :root {
-  --page: #f4f4f1;
+  --page: #ffffff;
   --paper: #ffffff;
   --ink: #1f2328;
   --muted: #5d636b;
-  --line: #d4d4cf;
-  --link: #1b5fa6;
+  --line: #dee2e6;
+  --link: #343a40;
   --danger: #b3261e;
 }
 
@@ -73,9 +73,9 @@ input.invalid { border-color: var(--danger); background: #fdf3f2; }
 }
 .btn:hover { background: #e4e4df; }
 .btn.primary { background: var(--link); border-color: var(--link); color: #fff; }
-.btn.primary:hover { background: #164d87; }
+.btn.primary:hover { background: #23272b; }
 .btn.small { padding: 2px 10px; min-height: 28px; font-size: 14px; }
-.btn.danger { color: var(--danger); }
+.btn.danger { color: var(--ink); }
 [hidden] { display: none !important; }
 
 /* list */
@@ -96,18 +96,14 @@ th {
 }
 td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 td.address { min-width: 200px; }
-tr:hover td { background: #fafaf8; }
-tr.editing td { background: #fff7d6; }
+tbody tr:nth-child(odd) td { background: #f7f7f7; }
+tr.editing td { background: #e9ecef; }
 .row-actions { white-space: nowrap; text-align: right; }
 .row-actions .btn + .btn { margin-left: 4px; }
 
-/* status: colored square + plain text instead of a pill badge */
-.badge { display: inline-flex; align-items: center; gap: 7px; }
-.badge::before { content: ""; width: 9px; height: 9px; background: #8a8f96; }
-.badge.SHIPPED::before { background: #1b5fa6; }
-.badge.IN_TRANSIT::before { background: #c77700; }
-.badge.DELIVERED::before { background: #2e7d32; }
-.badge.CANCELLED::before { background: var(--danger); }
+/* status: plain text, like a normal admin table */
+.badge { color: var(--ink); }
+.badge.CANCELLED { color: var(--muted); text-decoration: line-through; }
 
 .empty { color: var(--muted); padding: 16px 10px; margin: 0; }
 

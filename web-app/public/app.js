@@ -54,7 +54,7 @@ function render() {
     const statusTd = document.createElement('td');
     const badge = document.createElement('span');
     badge.className = 'badge ' + s.status;
-    badge.textContent = s.status.replace('_', ' ');
+    badge.textContent = s.status.charAt(0) + s.status.slice(1).toLowerCase().replace('_', ' ');
     statusTd.appendChild(badge);
     tr.appendChild(statusTd);
 
