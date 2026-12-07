@@ -1,0 +1,9 @@
+node_modules/
+.env
+target/
+*.class
+.idea/
+*.iml
+.DS_Store
+web.log
+web.err

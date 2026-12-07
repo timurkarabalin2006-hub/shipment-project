@@ -1,0 +1,67 @@
+digraph ClassDiagram {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.6, ranksep=0.7, bgcolor="white", label="UML Class Diagram — Shipment (Java application)", labelloc=t, fontsize=18];
+  node  [shape=plaintext, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10];
+
+  Main [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#f8fafc">
+    <tr><td bgcolor="#e2e8f0"><b>Main</b></td></tr>
+    <tr><td align="left" balign="left">- service : ShipmentService<br/></td></tr>
+    <tr><td align="left" balign="left">+ main(args : String[]) : void<br/>- chooseRepository(config) : ShipmentRepository<br/>- create() / update() / delete() : void<br/></td></tr></table>>];
+
+  Service [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#f8fafc">
+    <tr><td bgcolor="#e2e8f0"><b>ShipmentService</b></td></tr>
+    <tr><td align="left" balign="left">- repository : ShipmentRepository<br/></td></tr>
+    <tr><td align="left" balign="left">+ create(s : Shipment) : Shipment<br/>+ getById(id : long) : Shipment<br/>+ getAll() : List&lt;Shipment&gt;<br/>+ update(s : Shipment) : Shipment<br/>+ changeStatus(id, status) : Shipment<br/>+ delete(id : long) : void<br/>- validate(s : Shipment) : void<br/></td></tr></table>>];
+
+  Repo [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#eef2ff">
+    <tr><td bgcolor="#c7d2fe"><i>«interface»</i><br/><b>ShipmentRepository</b></td></tr>
+    <tr><td align="left" balign="left">+ create(s : Shipment) : Shipment<br/>+ findById(id : long) : Optional&lt;Shipment&gt;<br/>+ findAll() : List&lt;Shipment&gt;<br/>+ update(s : Shipment) : boolean<br/>+ deleteById(id : long) : boolean<br/>+ storageName() : String<br/></td></tr></table>>];
+
+  Pg [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#f0f9ff">
+    <tr><td bgcolor="#bae6fd"><b>PostgresShipmentRepository</b></td></tr>
+    <tr><td align="left" balign="left">- url : String<br/>- user : String<br/>- password : String<br/></td></tr>
+    <tr><td align="left" balign="left">+ create / findById / findAll<br/>+ update / deleteById<br/>- mapRow(rs : ResultSet) : Shipment<br/></td></tr></table>>];
+
+  Mongo [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#f0fdf4">
+    <tr><td bgcolor="#bbf7d0"><b>MongoShipmentRepository</b></td></tr>
+    <tr><td align="left" balign="left">- shipments : MongoCollection<br/>- counters : MongoCollection<br/></td></tr>
+    <tr><td align="left" balign="left">+ create / findById / findAll<br/>+ update / deleteById<br/>- nextId() : long<br/>- toDocument(s) : Document<br/></td></tr></table>>];
+
+  Factory [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#f8fafc">
+    <tr><td bgcolor="#e2e8f0"><b>RepositoryFactory</b></td></tr>
+    <tr><td align="left" balign="left">+ create(type : String, config : AppConfig) : ShipmentRepository<br/></td></tr></table>>];
+
+  Config [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#f8fafc">
+    <tr><td bgcolor="#e2e8f0"><b>AppConfig</b></td></tr>
+    <tr><td align="left" balign="left">- props : Properties<br/></td></tr>
+    <tr><td align="left" balign="left">+ get(key : String) : String<br/></td></tr></table>>];
+
+  Shipment [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#fffbeb">
+    <tr><td bgcolor="#fde68a"><b>Shipment</b></td></tr>
+    <tr><td align="left" balign="left">- id : Long<br/>- orderId : Long<br/>- trackingNumber : String<br/>- carrier : String<br/>- destinationAddress : String<br/>- status : ShipmentStatus<br/>- weightKg : double<br/>- shippingDate : LocalDate<br/></td></tr>
+    <tr><td align="left" balign="left">+ getters / setters<br/>+ toString() : String<br/></td></tr></table>>];
+
+  Status [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#fffbeb">
+    <tr><td bgcolor="#fde68a"><i>«enumeration»</i><br/><b>ShipmentStatus</b></td></tr>
+    <tr><td align="left" balign="left">PENDING<br/>SHIPPED<br/>IN_TRANSIT<br/>DELIVERED<br/>CANCELLED<br/></td></tr></table>>];
+
+  RepoEx [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#fef2f2">
+    <tr><td bgcolor="#fecaca"><b>RepositoryException</b></td></tr>
+    <tr><td align="left">extends RuntimeException</td></tr></table>>];
+
+  { rank=same; Main; Factory; Config; }
+  { rank=same; Pg; Mongo; RepoEx; }
+
+  Main -> Service [arrowhead=vee, label=" uses"];
+  Main -> Factory [arrowhead=vee, style=dashed, label=" «use»"];
+  Factory -> Config [arrowhead=vee, style=dashed, label=" «use»"];
+  Service -> Repo [arrowhead=vee, label=" - repository 1"];
+  Factory -> Repo [arrowhead=vee, style=dashed, label=" «create»"];
+  Pg -> Repo [arrowhead=empty, style=dashed, label=" implements"];
+  Mongo -> Repo [arrowhead=empty, style=dashed, label=" implements"];
+  Service -> Shipment [arrowhead=vee, style=dashed, label=" «use»"];
+  Pg -> RepoEx [arrowhead=vee, style=dashed, label=" «throws»"];
+  Pg -> Shipment [arrowhead=vee, style=dashed, constraint=false];
+  Mongo -> Shipment [arrowhead=vee, style=dashed];
+  Shipment -> Status [arrowhead=vee, label=" status 1"];
+}

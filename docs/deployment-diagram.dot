@@ -1,0 +1,38 @@
+digraph Deployment {
+  graph [rankdir=LR, fontname="Helvetica", bgcolor="white", label="UML Deployment Diagram — Shipment Management System", labelloc=t, fontsize=18, nodesep=0.5, ranksep=1.0, compound=true];
+  node  [fontname="Helvetica", fontsize=11, shape=box3d, style=filled, fillcolor="#f8fafc"];
+  edge  [fontname="Helvetica", fontsize=10];
+
+  subgraph cluster_client {
+    label=<<b>«device» Client computer</b>>; style="rounded"; color="#64748b"; bgcolor="#f1f5f9";
+    browser [label="«execution environment»\nWeb Browser\n(Chrome / Edge)", fillcolor="#ffffff"];
+    front   [label="«artifact»\nindex.html\nstyle.css\napp.js", shape=note, fillcolor="#fffbeb"];
+    front -> browser [style=dashed, arrowhead=vee, label="«deploy»"];
+  }
+
+  subgraph cluster_server {
+    label=<<b>«device» Student laptop (localhost)</b>>; style="rounded"; color="#64748b"; bgcolor="#f1f5f9";
+
+    subgraph cluster_node {
+      label="«execution environment» Node.js 20+"; style="rounded,dashed"; color="#16a34a"; bgcolor="#f0fdf4";
+      express [label="«artifact»\nserver.js (Express)\nitemsRouter.js\nshipmentRepository.js", shape=note, fillcolor="#ffffff"];
+    }
+    subgraph cluster_jvm {
+      label="«execution environment» JVM (Java 17+)"; style="rounded,dashed"; color="#ea580c"; bgcolor="#fff7ed";
+      jar [label="«artifact»\nshipment-app.jar\n(Console app,\nRepository Pattern)", shape=note, fillcolor="#ffffff"];
+    }
+    subgraph cluster_pg {
+      label="«database server» PostgreSQL 16 :5432"; style="rounded,dashed"; color="#2563eb"; bgcolor="#eff6ff";
+      pgdb [label="shipment_db\ntable: shipments", shape=cylinder, fillcolor="#dbeafe"];
+    }
+    subgraph cluster_mongo {
+      label="«database server» MongoDB 7 :27017"; style="rounded,dashed"; color="#15803d"; bgcolor="#f0fdf4";
+      mgdb [label="shipment_db\ncollections: shipments,\ncounters", shape=cylinder, fillcolor="#dcfce7"];
+    }
+  }
+
+  browser -> express [label="HTTP / REST (JSON)\nlocalhost:3000/items", arrowhead=vee, penwidth=1.5];
+  express -> pgdb [label="TCP (pg driver)", arrowhead=vee];
+  jar -> pgdb [label="JDBC", arrowhead=vee];
+  jar -> mgdb [label="MongoDB Java Driver", arrowhead=vee];
+}

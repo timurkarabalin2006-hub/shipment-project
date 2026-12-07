@@ -1,0 +1,20 @@
+# Optional: starts PostgreSQL and MongoDB with one command (needs Docker Desktop)
+#   docker compose up -d
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: shipment_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./database/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./database/mongo-init.js:/docker-entrypoint-initdb.d/init.js
